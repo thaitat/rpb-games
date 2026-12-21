@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RPB Games 2026 สรุปผลกีฬาสี</title>
+<meta name="theme-color" content="#0b1d4a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RPB Games">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fb,#081226);--card:light-dark(#fff,#111f3d);--ink:light-dark(#0b1633,#eef2ff);--mut:light-dark(#55607d,#9fb0d6);--line:light-dark(#dfe4f0,#22335a);--navy:#0b1d4a;--gold:#ffc20e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Kanit,system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+button,input,select{font:inherit;font-size:16px}
+body.live main,body.live .set,body:not(.live) #liveList{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:radial-gradient(circle at 80% -20%,#2a56c9 0,transparent 55%),var(--navy);color:#fff;padding:18px 0 26px}
+body.live .hero{min-height:100vh;padding-top:24px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+nav a{color:#fff;text-decoration:none;font-family:Kanit;padding:8px 16px;border-radius:99px;border:1px solid #ffffff40;min-height:40px;display:inline-flex;align-items:center}
+nav a.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.hero h1{font-size:clamp(32px,6vw,52px);font-weight:800}
+body.live .hero h1{font-size:clamp(40px,7vw,80px)}
+.hero h1 b{color:var(--gold)}
+.sub{color:#c5d3f5;margin:6px 0 0}
+#sync{font-size:13px;color:#c5d3f5}
+#board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:20px}
+.team{border-radius:18px;padding:16px 18px;color:#fff;position:relative;overflow:hidden}
+.team .nm{font-family:Kanit;font-size:22px;font-weight:600}
+.team .pt{font-family:Kanit;font-size:clamp(56px,12vw,88px);font-weight:800;line-height:1}
+.team .pt small{font-size:.3em;font-weight:400;margin-left:6px}
+body.live .team .nm{font-size:clamp(24px,3vw,40px)}
+body.live .team .pt{font-size:clamp(80px,16vw,180px)}
+.team .ds{font-size:14px;opacity:.92}
+.team .crown{position:absolute;top:12px;right:14px;background:var(--gold);color:var(--navy);font-family:Kanit;font-weight:600;font-size:14px;padding:3px 10px;border-radius:99px}
+#verdict{margin-top:16px;background:var(--gold);color:var(--navy);border-radius:14px;padding:12px 16px;font-family:Kanit;font-size:clamp(18px,3.5vw,24px);font-weight:600}
+body.live #verdict{font-size:clamp(22px,3.4vw,40px)}
+.prog{margin-top:12px;height:10px;border-radius:99px;background:#ffffff26;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+#liveList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px;margin-top:20px}
+.lr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;background:#ffffff12;border:1px solid #ffffff22;border-radius:14px;padding:10px 14px}
+.lr b{font-family:Kanit;font-size:clamp(17px,1.8vw,22px);font-weight:600}
+.lr .m{font-size:13px;color:#c5d3f5}
+.lr .r{grid-row:span 2;font-family:Kanit;font-weight:600;padding:6px 12px;border-radius:10px;background:#ffffff1f;text-align:center;white-space:nowrap}
+.lr.new{animation:flash 2.4s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 4px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}
+</style>
+<header class="hero"><div class="wrap">
+  <nav><a href="#judge" id="navJ">หน้ากรรมการ</a><a href="#live" id="navL">จอผลสด</a></nav>
+  <div class="top">
+    <div><h1>RPB Games <b>2026</b></h1><p class="sub">สรุปผลกีฬาสี เขื่อนรัชชประภา ประจำปี 2569 · ชนะ 3 เสมอ 1 แพ้ 0</p></div>
+    <span id="sync">กำลังเชื่อมต่อ…</span>
+  </div>
+  <div id="board"></div>
+  <div class="prog"><i id="bar"></i></div>
+  <div id="verdict">กำลังโหลดผล…</div>
+  <div id="liveList"></div>
+</div></header>
+
+<style>
+main{padding:22px 0 40px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:0 16px;font-family:Kanit;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.day{margin-top:24px}
+.day h2{font-size:24px;font-weight:600;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.day h2 small{font-family:Sarabun;font-size:14px;color:var(--mut);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.card.done{border-color:var(--gold);box-shadow:0 0 0 2px #ffc20e55}
+.hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.hd h3{font-size:20px;font-weight:600}
+.hd .pl{font-size:13px;color:var(--mut)}
+.badge{font-family:Kanit;font-size:13px;padding:3px 10px;border-radius:99px;white-space:nowrap;background:var(--line);color:var(--mut)}
+.wl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px}
+.wl label{display:flex;flex-direction:column;gap:2px;font-size:13px;font-weight:600;color:var(--mut)}
+.sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.sc label{display:flex;flex-direction:column;gap:2px;font-size:13px;font-weight:600}
+.sc label span{display:flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+input[type=number],input[type=text],select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row select{flex:1 1 150px;width:auto}
+.ck{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}
+.ck input{width:22px;height:22px;accent-color:#0b1d4a}
+.hint{font-size:14px;color:var(--mut)}
+.empty{padding:20px;text-align:center;color:var(--mut);background:var(--card);border-radius:16px;margin-top:16px}
+</style>
+<main class="wrap">
+  <div class="row" style="margin-bottom:12px"><label style="flex:1 1 220px;display:flex;flex-direction:column;font-size:13px;font-weight:600">รหัสกรรมการ (PIN) สำหรับบันทึกผล<input type="password" id="pin" autocomplete="off" inputmode="numeric"></label></div>
+  <div class="tabs"><button type="button" id="fPend" class="on">ยังไม่ยืนยันผล</button><button type="button" id="fAll">ทั้งหมด</button></div>
+  <p class="hint">กรอกคะแนนแต่ละสี ระบบเลือกผู้ชนะให้ หรือเลือกเองได้ แล้วติ๊ก “ยืนยันผล” จึงจะนับคะแนนรวมและขึ้นจอผลสด กีฬาที่ยืนยันแล้วย้ายไปอยู่แท็บ “ทั้งหมด” แก้ไขได้โดยเอาติ๊กออก</p>
+  <div id="days"></div>
+</main>
+
+<style>
+.set{margin:0 0 40px}
+.set details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.set summary{font-family:Kanit;font-size:18px;cursor:pointer;min-height:32px}
+.tm{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;margin-top:10px;align-items:center}
+.tm input[type=color]{width:52px;height:44px;border:1px solid var(--line);border-radius:10px;padding:2px;background:none}
+.btn{min-height:44px;border:0;border-radius:10px;padding:0 16px;background:var(--navy);color:#fff;font-family:Kanit;cursor:pointer}
+.btn.x{background:var(--line);color:var(--ink);padding:0}
+</style>
+<section class="wrap set">
+  <details>
+    <summary>ตั้งค่าสีที่แข่งขัน</summary>
+    <p class="hint">ใช้ชื่อสีตามจริงของงาน เพิ่มหรือลบสีได้</p>
+    <div id="teams"></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="addT" type="button">+ เพิ่มสี</button><button class="btn" id="saveT" type="button">บันทึกสี</button></div>
+  </details>
+</section>
+
+<script>
+// ===== ตั้งค่า: วาง URL ของ Google Apps Script (Web app) ที่ได้จากขั้นตอนใน README =====
+const API_URL='https://script.google.com/macros/s/AKfycbyLDOFijYjAFEz31OwRFQUUMdYKHgs98esXM7l5XRPHR5lo3ZXa7b6BDwjdmJo76KjIrA/exec';
+// ======================================================================================
+{
+const BIG={win:3,draw:1},MINI={win:1,draw:0};
+const SPORTS=[
+ {id:'esport',n:'E-Sport',day:0,t:'09.00 น.',loc:'อาคารประชาสัมพันธ์'},
+ {id:'badminton',n:'แบดมินตัน',day:0,t:'09.00 น.',loc:'อาคารโรงยิม'},
+ {id:'tabletennis',n:'เทเบิลเทนนิส',day:0,t:'09.00 น.',loc:'อาคารโรงยิม'},
+ {id:'sailing',n:'เรือใบ',day:1,t:'09.00 น.',loc:'ท่าเรือ กฟผ.',low:1},
+ {id:'golf',n:'กอล์ฟ',day:1,t:'12.00 น.',loc:'สนามกอล์ฟเขื่อนรัชชประภา',low:1},
+ {id:'petanque',n:'เปตอง',day:2,t:'09.00 น.',loc:'สนามเปตอง'},
+ {id:'chairball',n:'แชร์บอล',day:2,t:'13.30 น.',loc:'สนามฟุตบอล'},
+ {id:'takraw',n:'เซปักตะกร้อ',day:2,t:'13.30 น.',loc:'สนามตะกร้อ'},
+ {id:'sack',n:'กีฬาพาสนุก: วิ่งกระสอบ',day:2,t:'14.00 น.',loc:'สนามฟุตบอล',mini:1},
+ {id:'straw',n:'กีฬาพาสนุก: เกมหนีบหลอด',day:2,t:'14.00 น.',loc:'สนามฟุตบอล',mini:1},
+ {id:'football',n:'ฟุตบอลชาย',day:2,t:'14.20–15.20 น.',loc:'สนามฟุตบอล'}
+];
+SPORTS.forEach(s=>s.pts=s.mini?MINI:BIG);
+const DAYS=['อังคาร 15 ธ.ค. 2569','จันทร์ 28 ธ.ค. 2569','อังคาร 29 ธ.ค. 2569'];
+let teams=[{id:'pink',name:'ชมพู',c:'#e83e8c'},{id:'green',name:'เขียว',c:'#1a9b55'}];
+let res={},showAll=false,seen={};
+const online=!!API_URL;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tname=id=>teams.find(x=>x.id===id);
+const tm=sp=>res[sp.id]?.t||sp.t,lc=sp=>res[sp.id]?.loc||sp.loc;
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+function winner(sp){
+  const r=res[sp.id];if(!r||!r.done)return null;
+  if(r.w&&r.w!=='auto')return r.w;
+  const v=teams.map(t=>[t.id,r.s?.[t.id]]).filter(x=>x[1]!==''&&x[1]!=null&&!isNaN(+x[1])).map(x=>[x[0],+x[1]]);
+  if(v.length<teams.length)return null;
+  const b=sp.low?Math.min(...v.map(x=>x[1])):Math.max(...v.map(x=>x[1]));
+  const top=v.filter(x=>x[1]===b);
+  return top.length>1?'draw':top[0][0];
+}
+function tally(){
+  const t={};teams.forEach(x=>t[x.id]={p:0,w:0,d:0,l:0});let done=0;
+  SPORTS.forEach(sp=>{const w=winner(sp);if(!w)return;done++;
+    teams.forEach(x=>{const s=t[x.id];
+      if(w==='draw'){s.p+=sp.pts.draw;s.d++}
+      else if(w===x.id){s.p+=sp.pts.win;s.w++}
+      else s.l++});
+  });
+  return {t,done};
+}
+function drawBoard(){
+  const {t,done}=tally();
+  const max=Math.max(...teams.map(x=>t[x.id].p));
+  const lead=teams.filter(x=>t[x.id].p===max);
+  const order=[...teams].sort((a,b)=>t[b.id].p-t[a.id].p);
+  $('board').innerHTML=order.map(x=>{const s=t[x.id];return `<div class="team" style="background:${esc(x.c)}">
+    ${done&&lead.length===1&&lead[0].id===x.id?`<span class="crown">${done===SPORTS.length?'ชนะเลิศ':'นำอยู่'}</span>`:''}
+    <div class="nm">สี${esc(x.name)}</div><div class="pt">${s.p}<small>คะแนน</small></div>
+    <div class="ds">ชนะ ${s.w} · เสมอ ${s.d} · แพ้ ${s.l}</div></div>`}).join('');
+  $('bar').style.width=(done/SPORTS.length*100)+'%';
+  let v;
+  if(!done)v=`ยังไม่มีผลที่ยืนยัน · 0/${SPORTS.length} รายการ`;
+  else if(done<SPORTS.length)v=(lead.length===1?`สี${esc(lead[0].name)}นำอยู่`:'คะแนนเท่ากัน')+` · ยืนยันผลแล้ว ${done}/${SPORTS.length} รายการ`;
+  else v=lead.length===1?`🏆 สี${esc(lead[0].name)} ชนะเลิศภาพรวม RPB Games 2026`:`ครบทุกรายการ คะแนนรวมเท่ากัน รอกรรมการตัดสิน`;
+  $('verdict').innerHTML=v;
+  drawLive();
+}
+function scoreText(sp){const r=res[sp.id];if(!r?.s)return '';
+  const p=teams.filter(t=>r.s[t.id]!==''&&r.s[t.id]!=null).map(t=>`${esc(t.name)} ${esc(r.s[t.id])}`);
+  return p.length===teams.length?p.join(' – '):''}
+function drawLive(){
+  $('liveList').innerHTML=SPORTS.map(sp=>{const w=winner(sp),r=res[sp.id];let chip='รอแข่ง',st='';
+    if(w==='draw'){chip=`เสมอ (+${sp.pts.draw})`}
+    else if(w){const t=tname(w);chip=`สี${esc(t?t.name:w)} +${sp.pts.win}`;st=`background:${esc(t?t.c:'')}`}
+    const key=w?w+'|'+(r?.at||0):'';const isNew=w&&seen[sp.id]!==undefined&&seen[sp.id]!==key;seen[sp.id]=key;
+    const sc=w?scoreText(sp):'';
+    return `<div class="lr${isNew?' new':''}"><b>${sp.n}</b><span class="r" style="${st}">${chip}</span><span class="m">${DAYS[sp.day]} · ${esc(tm(sp))} · ${esc(lc(sp))}${sc?' · '+sc:''}${w&&r?.note?' · '+esc(r.note):''}</span></div>`}).join('');
+}
+function cardHTML(sp){
+  return `<article class="card" id="c-${sp.id}">
+   <div class="hd"><div><h3>${sp.n}</h3><div class="pl">ชนะ +${sp.pts.win}${sp.pts.draw?` เสมอ +${sp.pts.draw}`:''}${sp.low?' · คะแนนน้อยชนะ':''}</div></div><span class="badge" id="b-${sp.id}">รอแข่ง</span></div>
+   <div class="wl"><label>เวลา<input type="text" id="t-${sp.id}" data-sp="${sp.id}" placeholder="${esc(sp.t)}"></label><label>สถานที่<input type="text" id="l-${sp.id}" data-sp="${sp.id}" placeholder="${esc(sp.loc)}"></label></div>
+   <div class="sc">${teams.map(t=>`<label><span><i class="dot" style="background:${esc(t.c)}"></i>สี${esc(t.name)}</span><input type="number" inputmode="decimal" id="s-${sp.id}-${esc(t.id)}" data-sp="${sp.id}"></label>`).join('')}</div>
+   <div class="row"><select id="w-${sp.id}" data-sp="${sp.id}" aria-label="ผู้ชนะ ${sp.n}"><option value="auto">ผู้ชนะ: ตามคะแนน</option>${teams.map(t=>`<option value="${esc(t.id)}">ผู้ชนะ: สี${esc(t.name)}</option>`).join('')}<option value="draw">ผล: เสมอ</option></select>
+   <label class="ck"><input type="checkbox" id="d-${sp.id}" data-sp="${sp.id}">ยืนยันผล</label></div>
+   <input type="text" id="n-${sp.id}" data-sp="${sp.id}" placeholder="หมายเหตุ (ถ้ามี)" aria-label="หมายเหตุ ${sp.n}">
+  </article>`;
+}
+function build(){
+  const vis=SPORTS.filter(sp=>showAll||!res[sp.id]?.done);
+  $('days').innerHTML=vis.length?DAYS.map((d,i)=>{const l=vis.filter(s=>s.day===i);return l.length?`<section class="day"><h2>${d} <small>${l.length} รายการ</small></h2><div class="grid">${l.map(cardHTML).join('')}</div></section>`:''}).join(''):'<div class="empty">ยืนยันผลครบทุกรายการแล้ว ดูหรือแก้ไขได้ที่แท็บ “ทั้งหมด”</div>';
+  fill();
+}
+function setv(el,v){if(el&&document.activeElement!==el){if(el.type==='checkbox')el.checked=!!v;else el.value=v??''}}
+function fill(){
+  SPORTS.forEach(sp=>{const c=$('c-'+sp.id);if(!c)return;const r=res[sp.id]||{};
+    teams.forEach(t=>setv($(`s-${sp.id}-${t.id}`),r.s?.[t.id]));
+    setv($('w-'+sp.id),r.w||'auto');setv($('d-'+sp.id),r.done);setv($('n-'+sp.id),r.note);setv($('t-'+sp.id),tm(sp));setv($('l-'+sp.id),lc(sp));
+    const w=winner(sp),b=$('b-'+sp.id);
+    c.classList.toggle('done',!!w);
+    if(w==='draw'){b.textContent='เสมอ';b.style.cssText=''}
+    else if(w){const t=tname(w);b.textContent='สี'+(t?t.name:w)+'ชนะ';b.style.cssText=`background:${t?t.c:''};color:#fff`}
+    else{b.textContent=r.done?'ข้อมูลไม่ครบ':'รอแข่ง';b.style.cssText=''}
+  });
+  drawBoard();
+}
+function status(t){$('sync').textContent=t}
+function persistLocal(){ls.set('rpb69',JSON.stringify({res,teams}))}
+
+// ---- ติดต่อ Google Apps Script ----
+async function api(body){
+  const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,pin:$('pin').value})});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||'error');return j;
+}
+const timers={},dirty={};
+function read(id){const s={};
+  teams.forEach(t=>{const v=$(`s-${id}-${t.id}`).value;if(v!=='')s[t.id]=v});
+  return {id,s,w:$('w-'+id).value,done:$('d-'+id).checked,note:$('n-'+id).value.slice(0,200),t:$('t-'+id).value.slice(0,40),loc:$('l-'+id).value.slice(0,80),at:Date.now()}}
+function save(id){res[id]=read(id);dirty[id]=res[id].at;fill();persistLocal();clearTimeout(timers[id]);
+  if(!online)return;
+  timers[id]=setTimeout(async()=>{
+    try{await api({action:'save',doc:res[id]});status('บันทึกแล้ว '+now())}
+    catch(e){status(e.message==='bad pin'?'PIN ไม่ถูกต้อง ผลยังไม่ถูกบันทึก':'บันทึกไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต')}
+  },600)}
+const now=()=>new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+document.addEventListener('input',e=>{const sp=e.target.dataset?.sp;if(sp&&e.target.type!=='checkbox')save(sp)});
+document.addEventListener('change',e=>{const sp=e.target.dataset?.sp;if(sp)save(sp)});
+$('pin').value=ls.get('rpb69pin')||'';
+$('pin').addEventListener('input',()=>ls.set('rpb69pin',$('pin').value));
+$('fPend').onclick=()=>{showAll=false;$('fPend').classList.add('on');$('fAll').classList.remove('on');build()};
+$('fAll').onclick=()=>{showAll=true;$('fAll').classList.add('on');$('fPend').classList.remove('on');build()};
+
+function drawTeams(){
+  $('teams').innerHTML=teams.map((t,i)=>`<div class="tm"><input type="color" id="tc${i}" value="${esc(t.c)}" aria-label="สีที่ ${i+1}"><input type="text" id="tn${i}" value="${esc(t.name)}" aria-label="ชื่อสีที่ ${i+1}"><button class="btn x" type="button" data-del="${i}" aria-label="ลบสี">✕</button></div>`).join('');
+}
+function readTeams(){return teams.map((t,i)=>({id:t.id,name:$('tn'+i).value.trim()||t.name,c:$('tc'+i).value}))}
+$('teams').addEventListener('click',e=>{const i=e.target.dataset.del;if(i==null)return;teams=readTeams();if(teams.length>2){teams.splice(+i,1);drawTeams()}});
+$('addT').addEventListener('click',()=>{teams=readTeams();teams.push({id:'t'+Date.now().toString(36),name:'ใหม่',c:'#f59e0b'});drawTeams()});
+$('saveT').addEventListener('click',async()=>{teams=readTeams();build();persistLocal();
+  if(online){try{await api({action:'teams',teams});status('บันทึกสีแล้ว')}catch(e){status(e.message==='bad pin'?'PIN ไม่ถูกต้อง':'บันทึกสีไม่สำเร็จ')}}});
+
+function route(){const live=location.hash==='#live';document.body.classList.toggle('live',live);$('navL').classList.toggle('on',live);$('navJ').classList.toggle('on',!live)}
+addEventListener('hashchange',route);route();
+
+// เริ่มจากข้อมูลในเครื่อง แล้วดึงผลล่าสุดจากเซิร์ฟเวอร์ทุก 8 วินาที
+try{const d=JSON.parse(ls.get('rpb69')||'null');if(d){res=d.res||{};if(d.teams?.length)teams=d.teams}}catch(e){}
+drawTeams();build();
+async function pull(){
+  try{
+    const r=await fetch(API_URL+'?action=get&_='+Date.now());const j=await r.json();if(!j.ok)throw 0;
+    if(j.teams?.length&&JSON.stringify(j.teams)!==JSON.stringify(teams)){teams=j.teams;drawTeams();build()}
+    const n=j.results||{};
+    for(const id in dirty){if(res[id]&&(!n[id]||(n[id].at||0)<res[id].at))n[id]=res[id]}
+    const before=SPORTS.map(sp=>!!res[sp.id]?.done).join(),after=SPORTS.map(sp=>!!n[sp.id]?.done).join();
+    res=n;persistLocal();
+    if(before!==after&&!showAll&&!document.activeElement?.dataset?.sp)build();else fill();
+    status('ผลสด · อัปเดต '+now());
+  }catch(e){status('ออฟไลน์ · แสดงผลล่าสุดที่มีในเครื่อง')}
+}
+if(online){pull();setInterval(()=>{if(!document.hidden)pull()},8000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})}
+else status('ยังไม่ได้ตั้ง API_URL · บันทึกในเครื่องนี้เท่านั้น');
+
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
